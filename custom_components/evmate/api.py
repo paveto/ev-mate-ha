@@ -84,7 +84,6 @@ class Snapshot:
         return (
             self.is_smart_module
             and flag(self.settings.get(RFID_SETTING)) is True
-            and flag(self.settings.get(EXTERNAL_SETTING)) is not True
             and flag(self.runtime.get(AUTHORIZATION)) is not None
         )
 

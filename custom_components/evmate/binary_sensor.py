@@ -22,7 +22,6 @@ def _charging(snapshot):
     return state in (2, 3) and watts > 0
 
 
-
 def _communication_error(raw):
     value = numeric_value(raw)
     return value != 0 if value is not None else flag(raw)

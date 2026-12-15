@@ -73,7 +73,7 @@ class EVmateCoordinator(DataUpdateCoordinator[Snapshot]):
             data = await self.api.read()
             if not data.can_authorize_charging:
                 raise EVmateError(
-                    "SmartModul requires RFID authorization mode and local control"
+                    "SmartModul requires RFID authorization mode for remote charging permission"
                 )
             if flag(data.runtime.get(AUTHORIZATION)) != enabled:
                 await self.api.authorize_charging(enabled)

@@ -20,7 +20,7 @@ Ovládání na SmartModulu vyžaduje, aby firmware poskytoval `EVSE_CURRENT`, ma
 
 ### Zapnutí a vypnutí nabíjení
 
-Přepínač **Povolení nabíjení** autorizuje nebo zastaví relaci přes dočasnou hodnotu `RFID_VERIFY`. SmartModul musí tuto hodnotu poskytovat, mít v aplikaci IoTMeter povolený režim **RFID autorizace** a pracovat v běžném režimu bez externí regulace přes RS485. Integrace tato trvalá nastavení nemění. Tímto přepínačem povolíš nabíjení, pokud je auto připojené a nabíjení umožní vlastní pravidla zařízení i vozidla. Stav skutečného odběru ukazuje samostatná entita **Auto se nabíjí**.
+Přepínač **Povolení nabíjení** autorizuje nebo zastaví relaci přes dočasnou hodnotu `RFID_VERIFY`. SmartModul musí tuto hodnotu poskytovat, mít v aplikaci IoTMeter povolený režim **RFID autorizace**. Integrace tato trvalá nastavení nemění. Tímto přepínačem povolíš nabíjení, pokud je auto připojené a nabíjení umožní vlastní pravidla zařízení i vozidla. Případná externí regulace přes RS485 má dál vlastní vliv na skutečné nabíjení. Stav skutečného odběru ukazuje samostatná entita **Auto se nabíjí**.
 
 Pro automatizace jsou dostupné také entity **Auto připojeno**, **Režim autorizace RFID**, **Externí regulace**, **Vzdálené povolení dostupné** a podle firmwaru **Chyba komunikace wallboxu**.
 
