@@ -1,0 +1,182 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Připojit EVmate",
+        "description": "Zadej adresu modulu EVmate SmartModul nebo elektroměru IoTMeter.",
+        "data": {
+          "host": "IP adresa nebo název hostitele",
+          "port": "Port HTTP"
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit připojení EVmate",
+        "description": "Zadej adresu modulu EVmate SmartModul nebo elektroměru IoTMeter.",
+        "data": {
+          "host": "IP adresa nebo název hostitele",
+          "port": "Port HTTP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Wallbox neodpověděl. Zkontroluj IP adresu, port a dostupnost z Home Assistantu.",
+      "invalid_device": "Zadaná adresa nevrátila data modulu EVmate.",
+      "invalid_host": "Zadej IP adresu nebo název hostitele bez http://."
+    },
+    "abort": {
+      "already_configured": "Toto zařízení EVmate je už přidané.",
+      "unique_id_mismatch": "Zadaná adresa patří jinému zařízení.",
+      "reconfigure_successful": "Připojení EVmate bylo aktualizováno."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charging_power": {
+        "name": "Nabíjecí výkon"
+      },
+      "charging_energy": {
+        "name": "Energie nabíjení celkem"
+      },
+      "meter_power": {
+        "name": "Výkon na elektroměru"
+      },
+      "meter_import": {
+        "name": "Odebraná energie elektroměru"
+      },
+      "meter_export": {
+        "name": "Dodaná energie elektroměru"
+      },
+      "session_energy": {
+        "name": "Energie relace"
+      },
+      "session_duration": {
+        "name": "Doba relace"
+      },
+      "output_current": {
+        "name": "Výstupní proud"
+      },
+      "phase_power_1": {
+        "name": "Výkon L1"
+      },
+      "phase_current_1": {
+        "name": "Proud L1"
+      },
+      "phase_voltage_1": {
+        "name": "Napětí L1"
+      },
+      "phase_power_2": {
+        "name": "Výkon L2"
+      },
+      "phase_current_2": {
+        "name": "Proud L2"
+      },
+      "phase_voltage_2": {
+        "name": "Napětí L2"
+      },
+      "phase_power_3": {
+        "name": "Výkon L3"
+      },
+      "phase_current_3": {
+        "name": "Proud L3"
+      },
+      "phase_voltage_3": {
+        "name": "Napětí L3"
+      },
+      "evse_1": {
+        "name": "Konektor 1",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_2": {
+        "name": "Konektor 2",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_3": {
+        "name": "Konektor 3",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_4": {
+        "name": "Konektor 4",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_5": {
+        "name": "Konektor 5",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_6": {
+        "name": "Konektor 6",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_7": {
+        "name": "Konektor 7",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_8": {
+        "name": "Konektor 8",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_9": {
+        "name": "Konektor 9",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      },
+      "evse_10": {
+        "name": "Konektor 10",
+        "state": {
+          "disconnected": "Odpojeno",
+          "connected": "Připojeno",
+          "charging": "Nabíjí se",
+          "ventilation_required": "Vyžaduje ventilaci"
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Nastavený nabíjecí proud"
+      }
+    }
+  }
+}

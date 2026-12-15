@@ -1,0 +1,182 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect EVmate",
+        "description": "Enter the address of an EVmate SmartModul or IoTMeter.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "HTTP port"
+        }
+      },
+      "reconfigure": {
+        "title": "Change EVmate connection",
+        "description": "Enter the address of an EVmate SmartModul or IoTMeter.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "HTTP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the wallbox. Check the IP address, port and network route from Home Assistant.",
+      "invalid_device": "This HTTP endpoint did not return EVmate data.",
+      "invalid_host": "Enter an IP address or hostname without http://."
+    },
+    "abort": {
+      "already_configured": "This EVmate device is already configured.",
+      "unique_id_mismatch": "This address belongs to a different device.",
+      "reconfigure_successful": "The EVmate connection was updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "charging_energy": {
+        "name": "Charging energy"
+      },
+      "meter_power": {
+        "name": "Meter power"
+      },
+      "meter_import": {
+        "name": "Meter energy imported"
+      },
+      "meter_export": {
+        "name": "Meter energy exported"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_duration": {
+        "name": "Session duration"
+      },
+      "output_current": {
+        "name": "Output current"
+      },
+      "phase_power_1": {
+        "name": "Power L1"
+      },
+      "phase_current_1": {
+        "name": "Current L1"
+      },
+      "phase_voltage_1": {
+        "name": "Voltage L1"
+      },
+      "phase_power_2": {
+        "name": "Power L2"
+      },
+      "phase_current_2": {
+        "name": "Current L2"
+      },
+      "phase_voltage_2": {
+        "name": "Voltage L2"
+      },
+      "phase_power_3": {
+        "name": "Power L3"
+      },
+      "phase_current_3": {
+        "name": "Current L3"
+      },
+      "phase_voltage_3": {
+        "name": "Voltage L3"
+      },
+      "evse_1": {
+        "name": "Connector 1",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_2": {
+        "name": "Connector 2",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_3": {
+        "name": "Connector 3",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_4": {
+        "name": "Connector 4",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_5": {
+        "name": "Connector 5",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_6": {
+        "name": "Connector 6",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_7": {
+        "name": "Connector 7",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_8": {
+        "name": "Connector 8",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_9": {
+        "name": "Connector 9",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      },
+      "evse_10": {
+        "name": "Connector 10",
+        "state": {
+          "disconnected": "Disconnected",
+          "connected": "Connected",
+          "charging": "Charging",
+          "ventilation_required": "Ventilation required"
+        }
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Charging current setpoint"
+      }
+    }
+  }
+}
