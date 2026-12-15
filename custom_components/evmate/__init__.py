@@ -11,10 +11,19 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import CURRENT, MIN_CURRENT, EVmateAPI, EVmateError, Snapshot, numeric_value
+from .api import (
+    AUTHORIZATION,
+    CURRENT,
+    MIN_CURRENT,
+    EVmateAPI,
+    EVmateError,
+    Snapshot,
+    flag,
+    numeric_value,
+)
 
 DOMAIN = "evmate"
-PLATFORMS = (Platform.SENSOR, Platform.NUMBER)
+PLATFORMS = (Platform.SENSOR, Platform.NUMBER, Platform.SWITCH, Platform.BINARY_SENSOR)
 _LOGGER = logging.getLogger(__name__)
 
 
@@ -56,6 +65,22 @@ class EVmateCoordinator(DataUpdateCoordinator[Snapshot]):
                 data = await self.api.read()
                 if numeric_value(data.runtime.get(CURRENT)) != amps:
                     raise EVmateError("SmartModul did not confirm the requested current")
+            self.async_set_updated_data(data)
+
+    async def async_authorize_charging(self, enabled: bool) -> None:
+        """Change session authorization and publish the state confirmed by the device."""
+        async with self.lock:
+            data = await self.api.read()
+            if not data.can_authorize_charging:
+                raise EVmateError(
+                    "SmartModul requires RFID authorization mode and local control"
+                )
+            if flag(data.runtime.get(AUTHORIZATION)) != enabled:
+                await self.api.authorize_charging(enabled)
+                data = await self.api.read()
+                if not data.can_authorize_charging or flag(data.runtime.get(AUTHORIZATION)) != enabled:
+                    self.async_set_updated_data(data)
+                    raise EVmateError("SmartModul did not confirm the requested charging authorization")
             self.async_set_updated_data(data)
 
     @property

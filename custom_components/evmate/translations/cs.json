@@ -177,6 +177,31 @@
       "charging_current": {
         "name": "Nastavený nabíjecí proud"
       }
+    },
+    "switch": {
+      "charging_permission": {
+        "name": "Povolení nabíjení"
+      }
+    },
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Auto připojeno"
+      },
+      "vehicle_charging": {
+        "name": "Auto se nabíjí"
+      },
+      "rfid_mode": {
+        "name": "Režim autorizace RFID"
+      },
+      "charger_communication_error": {
+        "name": "Chyba komunikace wallboxu"
+      },
+      "external_regulation": {
+        "name": "Externí regulace"
+      },
+      "remote_control_ready": {
+        "name": "Vzdálené povolení dostupné"
+      }
     }
   }
 }

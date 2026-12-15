@@ -177,6 +177,31 @@
       "charging_current": {
         "name": "Charging current setpoint"
       }
+    },
+    "switch": {
+      "charging_permission": {
+        "name": "Charging permission"
+      }
+    },
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Vehicle connected"
+      },
+      "vehicle_charging": {
+        "name": "Vehicle charging"
+      },
+      "rfid_mode": {
+        "name": "RFID authorization mode"
+      },
+      "charger_communication_error": {
+        "name": "Wallbox communication error"
+      },
+      "external_regulation": {
+        "name": "External regulation"
+      },
+      "remote_control_ready": {
+        "name": "Remote authorization available"
+      }
     }
   }
 }

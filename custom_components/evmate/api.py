@@ -11,6 +11,9 @@ DEFAULT_PORT = 8000
 MIN_CURRENT = 6
 MAX_CURRENT = 32
 CURRENT = "EVSE_CURRENT"
+AUTHORIZATION = "RFID_VERIFY"
+RFID_SETTING = "sw,RFID VERIFICATION"
+EXTERNAL_SETTING = "sw,EXTERNAL REGULATION"
 MAX_SETTING = "in,EVSE-MAX-CURRENT-A"
 
 
@@ -31,6 +34,18 @@ def numeric_value(value):
     except (ValueError, TypeError, OverflowError):
         return None
     return converted if isfinite(converted) else None
+
+
+def flag(value):
+    """Parse the device's 0/1 flags, including its string representations."""
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    if text in {"1", "on", "true"}:
+        return True
+    if text in {"0", "off", "false"}:
+        return False
+    return None
 
 
 @dataclass(frozen=True)
@@ -54,12 +69,23 @@ class Snapshot:
     @property
     def can_set_current(self) -> bool:
         """Check support and whether the device allows external control."""
-        external = self.settings.get("sw,EXTERNAL REGULATION")
+        external = self.settings.get(EXTERNAL_SETTING)
         return (
             self.is_smart_module
             and self.current_limit is not None
             and numeric_value(self.runtime.get(CURRENT)) is not None
-            and (external is None or str(external).strip().lower() in {"1", "on", "true"})
+            and (external is None or flag(external) is True)
+        )
+
+
+    @property
+    def can_authorize_charging(self) -> bool:
+        """RFID runtime authorization only controls charging in RFID mode."""
+        return (
+            self.is_smart_module
+            and flag(self.settings.get(RFID_SETTING)) is True
+            and flag(self.settings.get(EXTERNAL_SETTING)) is not True
+            and flag(self.runtime.get(AUTHORIZATION)) is not None
         )
 
 
@@ -109,16 +135,24 @@ class EVmateAPI:
         return Snapshot(readings, settings, runtime, smart, device_id)
 
     async def set_current(self, amps: int) -> None:
-        """Send a single command without retrying a possibly applied write."""
+        """Set the runtime current limit without touching persistent settings."""
+        await self._write_runtime(CURRENT, amps)
+
+    async def authorize_charging(self, enabled: bool) -> None:
+        """Grant or revoke the current session's authorization."""
+        await self._write_runtime(AUTHORIZATION, int(enabled))
+
+    async def _write_runtime(self, variable: str, value: int) -> None:
+        """Send the requested command once."""
         try:
             async with self.session.post(
                 self.url / "updateRamSetting",
-                json={"variable": CURRENT, "value": amps},
+                json={"variable": variable, "value": value},
                 timeout=ClientTimeout(total=5),
                 allow_redirects=False,
             ) as response:
                 if response.status >= 300:
-                    raise EVmateError(f"Current setpoint: HTTP {response.status}")
+                    raise EVmateError(f"SmartModul rejected {variable}: HTTP {response.status}")
                 await response.read()
         except (ClientError, TimeoutError) as err:
-            raise EVmateError("Current write could not be confirmed") from err
+            raise EVmateError(f"SmartModul did not confirm the write to {variable}") from err
